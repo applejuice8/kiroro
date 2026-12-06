@@ -2,22 +2,18 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
-/*
-  Scamilton design tokens (UI/UX spec §2.2).
-  ink-3 is lifted from #718198 to #8091A8: the spec value measures 4.3:1 on
-  surface-1 and 3.9:1 on surface-2, below the 4.5:1 floor for small text.
-*/
+/* Scamilton's dark plum surfaces and lavender accents follow the mascot mark. */
 @theme {
-  --color-canvas: #080d16;
-  --color-sidebar: #0d1420;
-  --color-surface-1: #111c2b;
-  --color-surface-2: #172437;
-  --color-line: #263449;
-  --color-ink: #e8edf5;
-  --color-ink-2: #91a0b4;
-  --color-ink-3: #8091a8;
-  --color-accent: #00d6a0;
-  --color-violet: #8b7cff;
+  --color-canvas: #0e0815;
+  --color-sidebar: #160c20;
+  --color-surface-1: #1d112a;
+  --color-surface-2: #29183a;
+  --color-line: #49305d;
+  --color-ink: #f4edf9;
+  --color-ink-2: #c4b2d0;
+  --color-ink-3: #aa92b9;
+  --color-accent: #c46bff;
+  --color-violet: #bb87f0;
   --color-warn: #ffb547;
   --color-danger: #ff5263;
   --color-info: #55a6ff;

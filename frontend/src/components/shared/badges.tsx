@@ -7,7 +7,7 @@ const base = 'inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap ro
 
 const TONES = {
   accent: 'border-accent/30 bg-accent/10 text-accent',
-  violet: 'border-violet/35 bg-violet/12 text-[#a89dff]',
+  violet: 'border-violet/35 bg-violet/12 text-violet',
   warn: 'border-warn/35 bg-warn/10 text-warn',
   danger: 'border-danger/40 bg-danger/12 text-[#ff7482]',
   info: 'border-info/35 bg-info/10 text-info',

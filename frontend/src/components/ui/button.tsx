@@ -7,8 +7,8 @@ export const buttonStyles = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-accent text-canvas hover:bg-[#2be3b4] active:bg-[#00bf8e]',
-        secondary: 'border border-line bg-surface-2 text-ink hover:border-ink-3 hover:bg-[#1c2b42]',
+        primary: 'bg-accent text-canvas hover:bg-[#d18bff] active:bg-[#ad50ed]',
+        secondary: 'border border-line bg-surface-2 text-ink hover:border-ink-3 hover:bg-[#352044]',
         ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
         danger: 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20',
       },
