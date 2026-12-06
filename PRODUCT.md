@@ -1,7 +1,7 @@
-# SCAMNET
-### Autonomous Scam Intelligence & Counter-Engagement Platform
+# Scamilton
+### Scam investigation and intelligence demo
 
-**Tagline:** Don't just waste scammers' time. Expose the network behind them.
+**Tagline:** Follow the links between scam reports.
 
 **Theme:** Signal in the Noise
 
@@ -9,17 +9,9 @@
 
 ## 1. Product Overview
 
-SCAMNET is an AI-powered scam intelligence platform that actively engages scammers through autonomous AI personas while collecting, analysing and correlating intelligence across suspicious conversations.
+Scamilton is a demo for reviewing suspicious conversations and tracking details that may connect separate scam reports. It can flag phone numbers, payment accounts, domains and other indicators, then show where those details appear again.
 
-Traditional scam detection systems focus on identifying suspicious messages and warning potential victims. SCAMNET takes a more proactive approach: instead of simply detecting and blocking scammers, it deploys AI agents to engage them in controlled conversations, extract valuable intelligence and investigate the infrastructure behind their operations.
-
-Every interaction becomes an opportunity to gather information.
-
-SCAMNET analyses conversations to identify suspicious phone numbers, payment accounts, phishing domains, URLs, impersonated organisations and other indicators of compromise (IOCs). It then correlates these indicators across multiple investigations to uncover potential connections between seemingly unrelated scam campaigns.
-
-Rather than treating every scam as an isolated incident, SCAMNET builds an evolving intelligence network that helps investigators understand the bigger picture.
-
-**The ultimate goal is to turn individual scam encounters into actionable threat intelligence.**
+Analysts can also run a simulated conversation and search public sources for context. The system is intended to support investigation; a match or AI assessment is a lead to review, not proof of wrongdoing.
 
 ---
 
@@ -51,15 +43,15 @@ Cybersecurity investigators need to manually examine conversations, extract indi
 
 Most detection tools stop at identifying suspicious activity. They do not actively engage scammers to gather additional information or automatically connect findings across separate investigations.
 
-SCAMNET addresses these limitations by combining autonomous engagement with continuous intelligence gathering.
+Scamilton addresses these limitations by combining autonomous engagement with continuous intelligence gathering.
 
 ---
 
 ## 3. The Solution
 
-SCAMNET introduces an autonomous AI honeypot that engages suspicious actors while operating as a threat intelligence collection system.
+Scamilton introduces an autonomous AI honeypot that engages suspicious actors while operating as a threat intelligence collection system.
 
-When a suspicious message is submitted, SCAMNET performs five major operations:
+When a suspicious message is submitted, Scamilton performs five major operations:
 
 1. **Detect:** Analyse the message and determine whether it exhibits scam characteristics.
 2. **Engage:** Deploy an AI persona to conduct a controlled conversation.
@@ -75,7 +67,7 @@ The platform continuously updates its intelligence database as new information b
 
 ### 4.1 AI-Powered Scam Detection
 
-SCAMNET first analyses incoming messages to identify potential security threats.
+Scamilton first analyses incoming messages to identify potential security threats.
 
 The detection engine examines:
 
@@ -100,7 +92,7 @@ Example:
 
 "Your bank account has been temporarily suspended. Verify your identity immediately through the following link to restore access."
 
-**SCAMNET analysis:**
+**Scamilton analysis:**
 
 - Classification: Bank impersonation / Phishing.
 - Risk: High.
@@ -112,9 +104,9 @@ The system distinguishes between suspicious signals and confirmed malicious acti
 
 ### 4.2 Autonomous AI Scam-Baiting
 
-This is the engagement component of SCAMNET.
+This is the engagement component of Scamilton.
 
-Instead of immediately blocking suspicious actors, SCAMNET can deploy an AI persona to engage them in a controlled, simulated environment.
+Instead of immediately blocking suspicious actors, Scamilton can deploy an AI persona to engage them in a controlled, simulated environment.
 
 The AI adopts a consistent conversational personality and generates contextually appropriate responses.
 
@@ -123,13 +115,13 @@ For example:
 **Scammer:**
 "Congratulations! You have been selected for our exclusive investment programme. Deposit RM500 to get started."
 
-**SCAMNET AI:**
+**Scamilton AI:**
 "That sounds interesting! Could you explain how the investment works? I'm not very familiar with these things."
 
 **Scammer:**
 "You need to register through our investment platform first."
 
-**SCAMNET AI:**
+**Scamilton AI:**
 "Do you have an official website? I want to make sure I'm using the correct platform."
 
 The objective is not simply to generate as many replies as possible. The AI has specific intelligence-gathering objectives.
@@ -150,7 +142,7 @@ This transforms a conventional chatbot into an objective-driven investigative ag
 
 ### 4.3 Adaptive Intelligence Extraction
 
-SCAMNET maintains an intelligence checklist for every investigation.
+Scamilton maintains an intelligence checklist for every investigation.
 
 Rather than asking random questions, the engagement agent works towards collecting useful indicators.
 
@@ -174,14 +166,14 @@ This creates a continuous feedback loop between engagement and intelligence coll
 
 ### 4.4 External OSINT Investigation
 
-SCAMNET integrates external search capabilities through the Exa API to investigate suspicious indicators.
+Scamilton integrates external search capabilities through the Exa API to investigate suspicious indicators.
 
 Whenever an indicator is discovered, the system can search publicly available information for related reports, organisations, domains and known scam activity.
 
 For example:
 
 1. The AI discovers a suspicious investment domain.
-2. SCAMNET extracts the domain.
+2. Scamilton extracts the domain.
 3. Exa searches for publicly available information related to the domain.
 4. The system identifies relevant reports and potentially associated entities.
 5. The findings are compared against existing intelligence.
@@ -193,9 +185,9 @@ This allows investigators to understand not only what was discovered, but also w
 
 ### 4.5 Cross-Conversation Intelligence Correlation
 
-**This is SCAMNET's central differentiating feature.**
+**This is Scamilton's central differentiating feature.**
 
-Most scam-baiting systems focus on individual conversations. SCAMNET uses information gathered across multiple investigations to identify relationships between seemingly unrelated scams.
+Most scam-baiting systems focus on individual conversations. Scamilton uses information gathered across multiple investigations to identify relationships between seemingly unrelated scams.
 
 Consider three separate incidents:
 
@@ -203,7 +195,7 @@ Consider three separate incidents:
 
 A victim receives an investment opportunity through a messaging application.
 
-SCAMNET discovers:
+Scamilton discovers:
 - Suspicious investment website.
 - Payment account A.
 - Contact number A.
@@ -212,7 +204,7 @@ SCAMNET discovers:
 
 Another victim receives a message claiming to be from a bank.
 
-SCAMNET discovers:
+Scamilton discovers:
 - Fake bank verification website.
 - Payment account B.
 - Contact number B.
@@ -221,14 +213,14 @@ SCAMNET discovers:
 
 A third victim receives a suspicious delivery notification.
 
-SCAMNET discovers:
+Scamilton discovers:
 - Suspicious delivery website.
 - Payment account A.
 - Contact number C.
 
 Initially, these appear to be three unrelated scams.
 
-However, SCAMNET identifies that Investigations A and C share the same payment account.
+However, Scamilton identifies that Investigations A and C share the same payment account.
 
 The system connects the two investigations and highlights the shared indicator.
 
@@ -249,7 +241,7 @@ Importantly, a shared indicator is a potential relationship, not definitive proo
 
 ### 4.6 Interactive Threat Intelligence Dashboard
 
-SCAMNET provides a central dashboard for monitoring scam engagement and investigating discovered threats.
+Scamilton provides a central dashboard for monitoring scam engagement and investigating discovered threats.
 
 The dashboard includes:
 
@@ -284,9 +276,9 @@ The objective is to turn complex scam investigations into information that can b
 
 ---
 
-## 5. What Makes SCAMNET Unique?
+## 5. What Makes Scamilton Unique?
 
-SCAMNET does not claim to invent AI scam-baiting. Existing research and projects have already explored automated scam engagement, persona generation and intelligence extraction.
+Scamilton does not claim to invent AI scam-baiting. Existing research and projects have already explored automated scam engagement, persona generation and intelligence extraction.
 
 Its differentiation lies in combining these capabilities into a unified, continuously evolving intelligence workflow.
 
@@ -294,7 +286,7 @@ Its differentiation lies in combining these capabilities into a unified, continu
 
 Traditional scam-baiting systems primarily optimise individual conversations.
 
-SCAMNET treats every conversation as a potential source of intelligence for other investigations.
+Scamilton treats every conversation as a potential source of intelligence for other investigations.
 
 Information extracted from one incident can help reveal relationships in another.
 
@@ -302,7 +294,7 @@ This creates a collective intelligence system instead of isolated chatbot intera
 
 ### 5.2 Objective-Driven Engagement
 
-Rather than generating arbitrary responses, SCAMNET maintains an explicit intelligence-gathering objective.
+Rather than generating arbitrary responses, Scamilton maintains an explicit intelligence-gathering objective.
 
 It knows what information has already been obtained, what is missing and what should be investigated next.
 
@@ -310,7 +302,7 @@ The AI's responses are therefore guided by investigative priorities.
 
 ### 5.3 Engagement Combined with External Investigation
 
-SCAMNET does not rely exclusively on information provided during conversations.
+Scamilton does not rely exclusively on information provided during conversations.
 
 It supplements collected indicators with external OSINT research.
 
@@ -318,7 +310,7 @@ This allows the system to investigate suspicious infrastructure independently an
 
 ### 5.4 Evidence-Backed Relationship Discovery
 
-SCAMNET does not simply display an AI-generated graph.
+Scamilton does not simply display an AI-generated graph.
 
 Every relationship should be supported by an identifiable piece of evidence, such as a repeated domain, shared payment account or matching contact number.
 
@@ -328,7 +320,7 @@ Investigators can inspect why two entities are connected and assess the reliabil
 
 Every completed investigation contributes to the existing intelligence database.
 
-As the database grows, SCAMNET can identify repeated indicators and potentially reveal relationships that were not visible when individual incidents were first investigated.
+As the database grows, Scamilton can identify repeated indicators and potentially reveal relationships that were not visible when individual incidents were first investigated.
 
 This makes the platform increasingly useful as more investigations are conducted.
 
@@ -336,9 +328,9 @@ This makes the platform increasingly useful as more investigations are conducted
 
 ## 6. Comparison With Existing Solutions
 
-SCAMNET builds upon existing research rather than claiming that its individual components are unprecedented.
+Scamilton builds upon existing research rather than claiming that its individual components are unprecedented.
 
-| Capability | Conventional scam detection | Existing scam-baiting projects | SCAMNET |
+| Capability | Conventional scam detection | Existing scam-baiting projects | Scamilton |
 |---|---|---|---|
 | Detect suspicious messages | Yes | Sometimes | Yes |
 | Automatically engage scammers | No | Yes | Yes |
@@ -356,7 +348,7 @@ The key differentiation is the complete investigative workflow rather than any s
 
 ## 7. System Architecture
 
-SCAMNET uses a modular architecture consisting of four specialised AI components.
+Scamilton uses a modular architecture consisting of four specialised AI components.
 
 ### Agent 1: Threat Detection Agent
 
@@ -431,11 +423,11 @@ This keeps the project achievable within hackathon constraints while still demon
 
 ## 9. Demonstration Scenario
 
-The demo will demonstrate how SCAMNET transforms three unrelated-looking scam conversations into a connected intelligence investigation.
+The demo will demonstrate how Scamilton transforms three unrelated-looking scam conversations into a connected intelligence investigation.
 
 ### Stage 1: First Scam Encounter
 
-A simulated investment scam message enters SCAMNET.
+A simulated investment scam message enters Scamilton.
 
 The threat detection agent classifies the message as a potential investment scam.
 
@@ -449,7 +441,7 @@ A simulated bank impersonation scam enters the platform.
 
 The engagement agent interacts with the suspicious actor.
 
-SCAMNET extracts another payment account and a suspicious verification domain.
+Scamilton extracts another payment account and a suspicious verification domain.
 
 The external research agent investigates the discovered domain.
 
@@ -457,7 +449,7 @@ The external research agent investigates the discovered domain.
 
 A fake parcel delivery scam enters the platform.
 
-SCAMNET discovers a payment account matching the one found in the first investigation.
+Scamilton discovers a payment account matching the one found in the first investigation.
 
 ### Stage 4: Intelligence Correlation
 
@@ -469,7 +461,7 @@ Two previously separate investigations are now connected through a shared indica
 
 ### Stage 5: Investigation Report
 
-SCAMNET generates a consolidated report containing:
+Scamilton generates a consolidated report containing:
 
 - Three investigated scam incidents.
 - Extracted suspicious indicators.
@@ -491,7 +483,7 @@ The message is simple:
 
 ## 10. Security, Ethics and Limitations
 
-SCAMNET is designed as a controlled cybersecurity research and investigation tool.
+Scamilton is designed as a controlled cybersecurity research and investigation tool.
 
 The prototype uses synthetic conversations and simulated scam actors.
 
@@ -507,7 +499,7 @@ Additional safeguards include:
 - Evidence provenance and confidence tracking.
 - Human review before reporting or escalating suspected criminal activity.
 
-SCAMNET should never treat an AI-generated suspicion as confirmed criminal activity.
+Scamilton should never treat an AI-generated suspicion as confirmed criminal activity.
 
 ---
 
@@ -526,7 +518,7 @@ Potential extensions include:
 
 ## 12. Product Vision
 
-SCAMNET aims to move scam investigation beyond reactive detection.
+Scamilton aims to move scam investigation beyond reactive detection.
 
 Instead of simply warning people about suspicious messages, it uses autonomous AI agents to engage, investigate and connect intelligence across multiple incidents.
 
@@ -536,4 +528,4 @@ Every extracted indicator provides another investigative lead.
 
 Every discovered relationship helps reveal patterns that might otherwise remain hidden.
 
-**SCAMNET — Don't just detect the scam. Discover the network behind it.**
+**Scamilton — Don't just detect the scam. Discover the network behind it.**

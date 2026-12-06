@@ -5,12 +5,12 @@ import { PERSONAS, phoneKey, validatePhone } from '@/lib/domain'
 import type { Agent, PersonaId, ScriptStep, Store } from '@/types'
 
 /**
- * Client-side stand-in for the SCAMNET backend. It owns persistence (browser
+ * Client-side stand-in for the Scamilton backend. It owns persistence (browser
  * localStorage) and notifies subscribers after every change. Swap the functions
  * in `lib/api.ts` for HTTP calls to connect the real service.
  */
 
-const KEY = 'scamnet.agents'
+const KEY = 'scamilton.agents'
 
 function load(): Store {
   try {

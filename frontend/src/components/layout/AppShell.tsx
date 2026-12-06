@@ -50,9 +50,9 @@ export function AppShell() {
         </a>
 
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-sidebar px-4 md:gap-8 md:px-6">
-          <Link to="/agents" aria-label="SCAMNET home" className="flex items-center gap-2.5">
+          <Link to="/agents" aria-label="Scamilton home" className="flex items-center gap-2.5">
             <Logo />
-            <span className="text-[15px] font-semibold tracking-[0.04em] text-ink max-sm:hidden">SCAMNET</span>
+            <span className="text-[15px] font-semibold tracking-[0.04em] text-ink max-sm:hidden">Scamilton</span>
           </Link>
 
           <nav aria-label="Main" className="flex h-full flex-1 items-stretch gap-1">
