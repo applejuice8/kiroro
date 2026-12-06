@@ -16,6 +16,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <Navigate to="/agents" replace /> },
           { path: 'agents', ...page(() => import('@/pages/AgentsPage'), 'AgentsPage') },
+          { path: 'reported-numbers', ...page(() => import('@/pages/ReportedNumbersPage'), 'ReportedNumbersPage') },
           { path: 'agents/:id', ...page(() => import('@/pages/AgentDetailPage'), 'AgentDetailPage') },
           { path: 'knowledge', ...page(() => import('@/pages/KnowledgePage'), 'KnowledgePage') },
           { path: '*', element: <NotFound /> },

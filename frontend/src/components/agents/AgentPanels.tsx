@@ -128,7 +128,7 @@ export function FoundPanel({
       {indicators.length === 0 && <p className="text-[13px] text-ink-3">Nothing extracted yet.</p>}
       {phones.length > 0 && (
         <div>
-          <h3 className="mb-2 text-[13px] font-semibold text-ink">Numbers handed over</h3>
+          <h3 className="mb-2 text-[13px] font-semibold text-ink">Numbers reported by victims</h3>
           <ul className="flex flex-col gap-2">
             {phones.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-2">

@@ -3,7 +3,7 @@ import { addMessage, extractIndicator, playStep } from '@/lib/engine'
 import { PERSONAS, phoneKey } from '@/lib/domain'
 import type { Agent, AgentStatus, Store } from '@/types'
 
-export const STORE_VERSION = 1
+export const STORE_VERSION = 2
 
 interface SeedAgent {
   id: string
@@ -21,6 +21,9 @@ const AGENTS: SeedAgent[] = [
   { id: 'AGT-001', phone: '+60 11-5550 0101', scenario: 'investment', played: 6, status: 'engaging', startedMinAgo: 150, lastMinAgo: 3, bot: 'sn_bait_001', note: 'Number from a reported investment message.' },
   { id: 'AGT-002', phone: '+60 12-5550 0202', scenario: 'bank_impersonation', played: 7, status: 'completed', startedMinAgo: 320, lastMinAgo: 190, bot: 'sn_bait_002', note: 'Missed-call report from a bank customer.' },
   { id: 'AGT-003', phone: '+60 13-5550 0303', scenario: 'parcel', played: 3, status: 'engaging', startedMinAgo: 45, lastMinAgo: 12, bot: 'sn_bait_003', note: 'Reported SMS about a held parcel.' },
+  { id: 'AGT-004', phone: '+60 14-5550 0404', scenario: 'investment', played: 4, status: 'paused', startedMinAgo: 210, lastMinAgo: 70, bot: 'sn_bait_004', note: 'Victim report about a high-return investment offer.' },
+  { id: 'AGT-005', phone: '+60 16-5550 0505', scenario: 'bank_impersonation', played: 5, status: 'engaging', startedMinAgo: 95, lastMinAgo: 8, bot: 'sn_bait_005', note: 'Reported call claiming to be from bank security.' },
+  { id: 'AGT-006', phone: '+60 17-5550 0606', scenario: 'parcel', played: 6, status: 'completed', startedMinAgo: 480, lastMinAgo: 300, bot: 'sn_bait_006', note: 'Victim reported a parcel release-fee text.' },
 ]
 
 export function buildSeed(now = Date.now()): Store {

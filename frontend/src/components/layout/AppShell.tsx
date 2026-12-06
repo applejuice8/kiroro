@@ -1,4 +1,4 @@
-import { BookOpenText, Bot, Plus, RotateCcw, MoreVertical } from 'lucide-react'
+import { BookOpenText, Bot, ListChecks, Plus, RotateCcw, MoreVertical } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { SpawnAgentDialog } from '@/components/agents/SpawnAgentDialog'
@@ -15,6 +15,7 @@ import { displayValue } from '@/lib/selectors'
 
 const TABS = [
   { to: '/agents', label: 'Agents', icon: Bot },
+  { to: '/reported-numbers', label: 'Reported numbers', icon: ListChecks },
   { to: '/knowledge', label: 'Knowledge', icon: BookOpenText },
 ]
 
@@ -111,7 +112,7 @@ export function AppShell() {
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset demo data?"
-        description="Agents you spawned and everything they collected will be deleted from this browser. The three demo agents return to their starting state."
+        description="Agents you spawned and everything they collected will be deleted from this browser. The demo agents return to their starting state."
         confirmLabel="Reset demo data"
         destructive
         onConfirm={() => {
