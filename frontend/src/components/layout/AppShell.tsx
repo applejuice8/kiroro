@@ -109,7 +109,7 @@ export function AppShell() {
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Reset the demo?"
-        description="This clears agents you added and their findings from this browser. The six sample agents will be back from the start, ya."
+        description="This clears agents you added and their findings from this browser. The 18 sample conversations will be back from the start, ya."
         confirmLabel="Reset demo data"
         destructive
         onConfirm={() => {
