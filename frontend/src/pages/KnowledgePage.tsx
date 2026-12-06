@@ -27,7 +27,7 @@ export function KnowledgePage() {
     <div className="mx-auto flex max-w-[1400px] flex-col gap-6 p-6">
       <PageHeader
         title="Knowledge"
-        description="What the agents have uncovered about how scammers approach victims and what they ask for"
+        description="See how these scams play out and what the callers ask for. The picture gets clearer as agents chat."
       />
 
       <div role="group" aria-label="Filter by scam type" className="flex flex-wrap gap-2">
@@ -57,8 +57,8 @@ export function KnowledgePage() {
           <EmptyState
             icon={BookOpenText}
             title={data.total === 0 ? 'Nothing learned yet' : 'No agents for this scam type'}
-            description="Knowledge fills in as agents talk to suspicious numbers. Each scammer message is sorted into a stage of the scam."
-            action={<Link to="/agents" className={buttonStyles({ variant: 'primary' })}>Go to Agents</Link>}
+            description="This page fills up as agents chat. Add a number first and the findings will show up here, okay?"
+            action={<Link to="/agents" className={buttonStyles({ variant: 'primary' })}>See agents</Link>}
           />
         </Panel>
       ) : (
@@ -78,7 +78,7 @@ export function KnowledgePage() {
           <div className="flex flex-col gap-6">
             <Panel title="Data scammers ask for" flush>
               {data.k.requests.length === 0 ? (
-                <p className="p-4 text-[13px] text-ink-3">No agent has been asked for personal or financial data yet.</p>
+                <p className="p-4 text-[13px] text-ink-3">No one has asked for personal or banking details yet.</p>
               ) : (
                 <ul className="divide-y divide-line/70">
                   {data.k.requests.map((r) => (
@@ -98,7 +98,7 @@ export function KnowledgePage() {
 
             <Panel title="Shared across agents" flush>
               {data.k.shared.length === 0 ? (
-                <p className="p-4 text-[13px] text-ink-3">No two agents have been given the same number, account or website yet.</p>
+                <p className="p-4 text-[13px] text-ink-3">No shared numbers, accounts or websites yet. They may turn up as the chats go on.</p>
               ) : (
                 <>
                   <ul className="divide-y divide-line/70">

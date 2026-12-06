@@ -46,8 +46,8 @@ export function AgentsPage() {
     <div className="mx-auto flex max-w-[1400px] flex-col gap-6 p-6">
       <PageHeader
         title="Agents"
-        description="Each agent is one Telegram bot talking to one suspicious number. What they learn feeds the Knowledge tab."
-        actions={<Button variant="primary" onClick={() => spawn()}><Plus /> Spawn agent</Button>}
+        description="Each agent chats with one suspicious number on Telegram. Anything useful shows up in Knowledge, lah."
+        actions={<Button variant="primary" onClick={() => spawn()}><Plus /> Add agent</Button>}
       />
 
       <Panel flush>
@@ -75,8 +75,8 @@ export function AgentsPage() {
           <EmptyState
             icon={Bot}
             title="No agents yet"
-            description="Spawn an agent with a suspicious phone number. It will chat with that number on Telegram and record how the scam works."
-            action={<Button variant="primary" onClick={() => spawn()}><Plus /> Spawn your first agent</Button>}
+            description="Add a suspicious number and the agent will start a sample chat on Telegram. Easy lah."
+            action={<Button variant="primary" onClick={() => spawn()}><Plus /> Add your first agent</Button>}
           />
         ) : rows.length === 0 ? (
           <EmptyState title={`No ${active.label.toLowerCase()} agents.`} action={<Button onClick={() => setFilter('all')}>Show all agents</Button>} />
@@ -89,7 +89,7 @@ export function AgentsPage() {
         open={!!stopId}
         onOpenChange={(o) => !o && setStopId(null)}
         title="Stop this agent?"
-        description="The bot stops messaging the number. The transcript and everything it collected are kept, but it cannot be restarted."
+        description="The bot will stop messaging this number. We’ll keep the chat and anything it found, but you can’t restart this agent after that."
         confirmLabel="Stop agent"
         destructive
         onConfirm={() => stopId && act.stop.mutate(stopId)}

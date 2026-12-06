@@ -64,9 +64,9 @@ export function AgentDetailPage() {
         </h1>
         <AgentStatusBadge status={agent.status} />
         <Badge>{SCAM_TYPE_LABEL[agent.scamType]}</Badge>
-        {agent.synthetic && <Badge tone="neutral">Synthetic demo</Badge>}
+        {agent.synthetic && <Badge tone="neutral">Sample chat</Badge>}
       </header>
-      {agent.note && <p className="-mt-2 text-[13px] text-ink-2">Why this number: {agent.note}</p>}
+      {agent.note && <p className="-mt-2 text-[13px] text-ink-2">Where it came from: {agent.note}</p>}
 
       <div className="grid gap-4 @min-[1000px]:grid-cols-[minmax(0,1fr)_380px] @min-[1000px]:items-start">
         <AgentTranscript
@@ -94,7 +94,7 @@ export function AgentDetailPage() {
         open={confirmStop}
         onOpenChange={setConfirmStop}
         title="Stop this agent?"
-        description="The bot stops messaging the number. The transcript and everything it collected are kept, but it cannot be restarted."
+        description="The bot will stop messaging this number. We’ll keep the chat and what it found, but you can’t restart this agent after that."
         confirmLabel="Stop agent"
         destructive
         onConfirm={() => act.stop.mutate(id)}

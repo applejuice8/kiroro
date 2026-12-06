@@ -52,7 +52,7 @@ export function AppShell() {
 
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-sidebar px-4 md:gap-8 md:px-6">
           <Link to="/agents" aria-label="Scamilton home" className="flex items-center gap-2.5">
-            <Logo />
+            <img src="/logo.jpeg" alt="" className="size-9 shrink-0 rounded-full object-cover" />
             <span className="text-[15px] font-semibold tracking-[0.04em] text-ink max-sm:hidden">Scamilton</span>
           </Link>
 
@@ -79,8 +79,8 @@ export function AppShell() {
             ))}
           </nav>
 
-          <Button variant="primary" onClick={() => open()} aria-label="Spawn agent" className="max-sm:size-10 max-sm:px-0">
-            <Plus /> <span className="max-sm:hidden">Spawn agent</span>
+          <Button variant="primary" onClick={() => open()} aria-label="Add agent" className="max-sm:size-10 max-sm:px-0">
+            <Plus /> <span className="max-sm:hidden">Add agent</span>
           </Button>
           <Menu>
             <MenuTrigger asChild>
@@ -111,30 +111,17 @@ export function AppShell() {
       <ConfirmDialog
         open={confirmReset}
         onOpenChange={setConfirmReset}
-        title="Reset demo data?"
-        description="Agents you spawned and everything they collected will be deleted from this browser. The demo agents return to their starting state."
+        title="Reset the demo?"
+        description="This clears agents you added and their findings from this browser. The six sample agents will be back from the start, ya."
         confirmLabel="Reset demo data"
         destructive
         onConfirm={() => {
           void api.resetDemo().then(() => {
-            toast.show({ tone: 'success', title: 'Demo data reset' })
+            toast.show({ tone: 'success', title: 'Demo reset, all good' })
             nav('/agents')
           })
         }}
       />
     </SpawnContext.Provider>
-  )
-}
-
-
-function Logo() {
-  return (
-    <svg aria-hidden viewBox="0 0 32 32" className="size-8 shrink-0">
-      <rect width="32" height="32" rx="8" fill="#111c2b" stroke="#263449" />
-      <path d="M9 22L23 10M9 22l14 1" stroke="#91A0B4" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="9" cy="22" r="3" fill="#8B7CFF" />
-      <circle cx="23" cy="10" r="3" fill="#00D6A0" />
-      <circle cx="23" cy="23" r="2" fill="#55A6FF" />
-    </svg>
   )
 }

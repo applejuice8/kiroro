@@ -137,7 +137,7 @@ export function FoundPanel({
                 {monitored[p.normalised] ? (
                   <Link to={`/agents/${monitored[p.normalised]}`} className="link ml-auto text-[13px]">Monitored by {monitored[p.normalised]}</Link>
                 ) : (
-                  <Button size="sm" className="ml-auto" onClick={() => onSpawn(p.value)}><Bot /> Spawn agent</Button>
+                  <Button size="sm" className="ml-auto" onClick={() => onSpawn(p.value)}><Bot /> Add agent</Button>
                 )}
               </li>
             ))}

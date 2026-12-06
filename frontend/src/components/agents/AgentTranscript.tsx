@@ -121,7 +121,7 @@ export function AgentTranscript({ agent, messages, values, remaining, busy, onPa
           {s === 'failed' && <Button onClick={onRetry}><RotateCw /> Retry</Button>}
           {agent.synthetic && (
             <Button className="ml-auto" disabled={s !== 'engaging' || busy || remaining === 0} onClick={onSimulate}>
-              <FastForward /> Play next scammer reply <Badge className="ml-1">Demo</Badge>
+              <FastForward /> Play next reply <Badge className="ml-1">Demo</Badge>
             </Button>
           )}
         </div>

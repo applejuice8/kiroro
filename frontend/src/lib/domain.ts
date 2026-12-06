@@ -124,7 +124,7 @@ export const SHARED_DISCLAIMER =
   'A shared indicator is a lead. It does not prove common ownership or criminal attribution.'
 
 export const DEMO_NOTICE =
-  'Demo mode. Telegram is not connected, so agents replay scripted, synthetic conversations.'
+  'Demo mode ya. Telegram isn’t connected, so agents replay sample chats instead.'
 
 export function normaliseIndicator(type: IndicatorType, value: string): string {
   const v = value.trim()

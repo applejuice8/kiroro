@@ -33,7 +33,7 @@ function SpawnForm({ initialPhone, spawnedFrom, onClose }: { initialPhone: strin
   const toast = useToast()
   const [phone, setPhone] = useState(initialPhone)
   const [persona, setPersona] = useState<PersonaId | 'auto'>('auto')
-  const [note, setNote] = useState(spawnedFrom ? `Handed over by ${spawnedFrom}.` : '')
+  const [note, setNote] = useState(spawnedFrom ? `Found in ${spawnedFrom}'s chat.` : '')
   const [confirm, setConfirm] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
@@ -59,10 +59,10 @@ function SpawnForm({ initialPhone, spawnedFrom, onClose }: { initialPhone: strin
   const serverError = spawn.error instanceof Error ? spawn.error.message : null
 
   return (
-    <DialogContent title="Spawn agent" description="One agent talks to one suspicious number on Telegram and records how the scam unfolds.">
+    <DialogContent title="Add agent" description="This agent will message one suspicious number on Telegram and keep a record of the chat.">
       <form noValidate onSubmit={onSubmit} className="flex flex-col">
         <div className="flex flex-col gap-4 px-5 py-4">
-          <Field label="Suspicious phone number" htmlFor={`${id}-phone`} hint="Include the country code, for example +60 12-555 0100." error={(submitted && phoneError) || serverError}>
+          <Field label="Suspicious phone number" htmlFor={`${id}-phone`} hint="Add the country code too, ya. Example: +60 12-555 0100." error={(submitted && phoneError) || serverError}>
             <Input
               id={`${id}-phone`}
               className="mono"
@@ -80,7 +80,7 @@ function SpawnForm({ initialPhone, spawnedFrom, onClose }: { initialPhone: strin
             />
           </Field>
 
-          <Field label="Persona the bot plays" htmlFor={`${id}-persona`} hint={persona === 'auto' ? 'The agent picks a persona that fits the scam.' : PERSONAS[persona].description}>
+          <Field label="Bot persona" htmlFor={`${id}-persona`} hint={persona === 'auto' ? 'Not sure? The agent will pick one that fits, lah.' : PERSONAS[persona].description}>
             <Select id={`${id}-persona`} className="w-full" value={persona} onChange={(e) => setPersona(e.target.value as PersonaId | 'auto')}>
               <option value="auto">Choose for me</option>
               {Object.values(PERSONAS).map((p) => (
@@ -89,23 +89,23 @@ function SpawnForm({ initialPhone, spawnedFrom, onClose }: { initialPhone: strin
             </Select>
           </Field>
 
-          <Field label="Where did this number come from?" htmlFor={`${id}-note`} hint="Optional. Helps the next analyst understand why it was flagged.">
+          <Field label="Where did this number come from?" htmlFor={`${id}-note`} hint="Optional. Add a note for whoever checks this next.">
             <Textarea id={`${id}-note`} className="min-h-20" rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
 
           <div className="flex flex-col gap-2">
             <Checkbox id={`${id}-confirm`} checked={confirm} onCheckedChange={setConfirm} invalid={submitted && !!confirmError} describedBy={`${id}-confirm-error`}>
-              This number was reported as suspicious. I understand the bot will message it from Telegram.
+              This number was reported as suspicious, and I’m okay with the bot messaging it on Telegram.
             </Checkbox>
             {submitted && confirmError && <p id={`${id}-confirm-error`} role="alert" className="text-meta text-danger">{confirmError}</p>}
-            <p className="text-meta text-ink-3">Bots only reply to this number. They never threaten, harass or share real personal data.</p>
+            <p className="text-meta text-ink-3">The bot only replies to this number. No threats, harassment or real personal details, okay?</p>
           </div>
         </div>
 
         <footer className="flex justify-end gap-2 border-t border-line px-5 py-4">
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>Not now</Button>
           <Button type="submit" variant="primary" disabled={spawn.isPending}>
-            {spawn.isPending ? <Send /> : <Bot />} {spawn.isPending ? 'Spawning' : 'Spawn agent'}
+            {spawn.isPending ? <Send /> : <Bot />} {spawn.isPending ? 'Adding…' : 'Add agent'}
           </Button>
         </footer>
       </form>

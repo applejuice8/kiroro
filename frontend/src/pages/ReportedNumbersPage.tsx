@@ -17,7 +17,7 @@ export function ReportedNumbersPage() {
     <div className="mx-auto flex max-w-[1400px] flex-col gap-6 p-6">
       <PageHeader
         title="Reported numbers"
-        description="Review suspicious numbers found in reports and conversations, then start an agent investigation."
+        description="These numbers came up in reports and chats. Have a look, then add an agent to check one out."
       />
 
       <Panel flush>
@@ -26,7 +26,7 @@ export function ReportedNumbersPage() {
         ) : isLoading || !data ? (
           <SkeletonRows rows={5} />
         ) : data.length === 0 ? (
-          <EmptyState title="No reported numbers yet" description="Numbers flagged in reports and conversations will appear here for review." />
+          <EmptyState title="No reported numbers yet" description="When a suspicious number turns up in a report or chat, you’ll find it here." />
         ) : (
           <ul className="divide-y divide-line/70">
             {data.map((item) => (
