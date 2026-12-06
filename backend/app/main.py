@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401 - registers ORM metadata
 from app.api import router
+from app.agent_api import router as agent_router
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.services.seed import seed_demo_data
@@ -33,6 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(router)
+app.include_router(agent_router)
 
 
 @app.get("/")

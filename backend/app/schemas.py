@@ -60,7 +60,12 @@ class AgentScriptStep(ApiModel):
     stage: Literal["contact", "hook", "trust", "pressure", "data", "payment", "followup"]
     pattern: str = Field(min_length=1, max_length=160)
     requests: list[Literal["full_name", "national_id", "address", "phone", "bank_login", "otp", "card", "id_photo"]] = []
-    reveals: list[dict[str, str]] = []
+    reveals: list["IndicatorReveal"] = []
+
+
+class IndicatorReveal(ApiModel):
+    type: Literal["domain", "url", "phone", "payment_account", "payment_method", "organisation"]
+    value: str = Field(min_length=1, max_length=500)
 
 
 class AgentSpawn(ApiModel):

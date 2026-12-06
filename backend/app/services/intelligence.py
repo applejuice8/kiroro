@@ -19,7 +19,14 @@ from app.models import (
 def normalize(value: str, kind: str | None = None) -> str:
     value = value.strip().casefold()
     if kind == "phone":
-        return re.sub(r"[^+\d]", "", value)
+        digits = re.sub(r"\D", "", value)
+        if value.startswith("+"):
+            return digits
+        if digits.startswith("00"):
+            return digits[2:]
+        if digits.startswith("0"):
+            return f"60{digits[1:]}"
+        return digits
     if kind == "payment_account":
         return re.sub(r"[^a-z0-9]", "", value)
     if kind == "url":
