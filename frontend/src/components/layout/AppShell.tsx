@@ -9,7 +9,6 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/menu'
 import { useToast } from '@/components/ui/toast'
 import * as api from '@/lib/api'
 import { cn } from '@/lib/cn'
-import { DEMO_NOTICE } from '@/lib/domain'
 import { getState, onSharedFound } from '@/lib/store'
 import { displayValue } from '@/lib/selectors'
 
@@ -93,8 +92,6 @@ export function AppShell() {
             </MenuContent>
           </Menu>
         </header>
-
-        <p className="border-b border-line bg-info/[0.06] px-4 py-2 text-center text-[12.5px] text-ink-2 md:px-6">{DEMO_NOTICE}</p>
 
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
           <Outlet />
